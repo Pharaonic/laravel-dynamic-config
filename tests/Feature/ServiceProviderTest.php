@@ -17,6 +17,7 @@ it('merges the package configuration', function () {
     expect(config('pharaonic.dynamic-config'))->toBe([
         'connection' => null,
         'table' => 'dynamic_configs',
+        'events' => true,
         'cache' => [
             'enabled' => true,
             'store' => null,

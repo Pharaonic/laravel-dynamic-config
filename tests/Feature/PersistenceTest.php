@@ -88,12 +88,21 @@ it('removes an older duplicate global row left by a concurrent insert', function
     Config::dynamic()->set('app.foo', 'two');
 
     expect(Config::dynamic()->get('app.foo'))->toBe('two')
-        ->and(DB::table('dynamic_configs')->where('key', 'app.foo')->count())->toBe(2);
+        ->and(DB::table('dynamic_configs')->where('key', 'app.foo')->pluck('value')->all())->toBe(['"two"']);
 
     Config::dynamic()->forget('app.foo');
     Config::dynamic()->set('app.foo', 'three');
 
     expect(DB::table('dynamic_configs')->where('key', 'app.foo')->pluck('value')->all())->toBe(['"three"']);
+});
+
+it('removes duplicate global rows when the value is unchanged', function () {
+    DB::table('dynamic_configs')->insert(['identifier' => null, 'key' => 'app.foo', 'value' => '"same"']);
+    DB::table('dynamic_configs')->insert(['identifier' => null, 'key' => 'app.foo', 'value' => '"same"']);
+
+    Config::dynamic()->set('app.foo', 'same');
+
+    expect(DB::table('dynamic_configs')->where('key', 'app.foo')->count())->toBe(1);
 });
 
 it('keeps scopes independent', function () {

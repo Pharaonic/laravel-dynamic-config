@@ -13,6 +13,16 @@ Config::dynamic('branch-12')->set('mail.from.address', 'branch@example.com');
 // the "branch-12" entry is forgotten; the global entry is kept
 ```
 
+### Transactions
+
+A write inside a database transaction on the package's connection forgets the entry when it runs and once more when the outermost transaction commits or rolls back, so no other process keeps a value read before the commit, and no rolled-back value is served afterwards.
+
+While a transaction is open on that connection, `load()`, `get()`, `has()` and `all()` read the database and neither read nor fill the cache, so they see the transaction's own changes and never share uncommitted ones.
+
+:::info Another connection
+When `connection` points at a different connection than your transaction's, the package's writes are not part of your transaction: they commit at once, and the cache is forgotten right away.
+:::
+
 :::warning Direct database changes
 A row you change with a query, a seeder or a database client is not seen while its scope is cached. Write through `set()` and `forget()`, or clear the cache after changing rows directly.
 :::

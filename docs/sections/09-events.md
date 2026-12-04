@@ -37,6 +37,31 @@ DB::transaction(function () {
 // DynamicConfigStored is dispatched here
 ```
 
+### Tests with RefreshDatabase
+
+`RefreshDatabase` runs each test inside a transaction that it opens without Laravel's transaction events and never commits. The package does not count it: the events of a test are dispatched as if it were not there, right after a change made outside the test's own transactions, and when the test's outermost `DB::transaction()` commits otherwise. So `Event::assertDispatched()` sees them. Reads inside that transaction still skip the cache.
+
+```php
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Event;
+use Pharaonic\Laravel\DynamicConfig\Events\DynamicConfigStored;
+
+class DynamicConfigTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_a_change_dispatches_its_event(): void
+    {
+        Event::fake([DynamicConfigStored::class]);
+
+        Config::dynamic('branch-12')->set('mail.from.address', 'branch@example.com');
+
+        Event::assertDispatched(DynamicConfigStored::class);
+    }
+}
+```
+
 ### Turning events off
 
 Set `events` to `false` (`DYNAMIC_CONFIG_EVENTS=false`) to dispatch none. To silence one block of changes, such as a seeder or an import, wrap it in `withoutEvents()`, which returns the callback's result:

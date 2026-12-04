@@ -19,13 +19,13 @@ breadcrumbs:
 card:
   topic: configuration
   icon: database
-  tags: config configuration dynamic config database config settings runtime config multi-tenant tenant branch scopes overrides cache
+  tags: config configuration dynamic config database config settings runtime config multi-tenant tenant branch scopes overrides cache ai-ready laravel-boost
   description: Store Laravel configuration values in the database, globally or per company, branch or tenant, and merge them into config() with one explicit load call.
 
 seo:
   title: "{package.fullName} - Database-Backed Config Package"
   description: "{package.name} is a Laravel package that stores config values in the database, globally, per identifier or per model, and loads them into config() on demand. {package.downloadsShort}+ downloads, {package.license} licensed."
-  keywords: laravel dynamic config, laravel database config, laravel settings, runtime config, multi-tenant config, config overrides, laravel package
+  keywords: laravel dynamic config, laravel database config, laravel settings, runtime config, multi-tenant config, config overrides, laravel package, laravel boost, ai ready
   author: Pharaonic
   images:
     - "{package.cover}"

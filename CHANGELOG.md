@@ -8,6 +8,10 @@ All notable changes to this project are documented here.
 
 - Laravel Boost resources: a `resources/boost/guidelines/core.blade.php` guideline and a `dynamic-config-development` skill, installed into your coding agent by `php artisan boost:install` (Boost 2, Laravel 11.45.3 and later, installs both; Boost 1 the guideline only). The docs have an AI Ready section.
 
+### Changed
+
+- Docs: in tests that use `RefreshDatabase`, reads go to the database, not the cache, because they skip the cache inside any open transaction, the test's own included. The caching and events docs, the Boost guideline and the skill say so.
+
 ### Fixed
 
 - In an application's tests that use `RefreshDatabase`, `DynamicConfigStored` and `DynamicConfigForgotten` waited for the transaction it opens around each test, which never commits, so `Event::fake()` never saw them. That transaction no longer counts: the events are dispatched as if it were not there.

@@ -10,6 +10,7 @@
   - [Caching](#caching)
   - [Events](#events)
   - [Long-Running Processes](#long-running-processes)
+  - [AI Ready](#ai-ready)
 - API Reference
   - [Reference](#api-reference)
 - Examples

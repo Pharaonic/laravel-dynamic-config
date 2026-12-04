@@ -23,4 +23,7 @@ items:
   - icon: shield-check
     title: Typed and Safe
     text: Values keep their types as JSON, and unsupported values fail with errors that never include the value.
+  - icon: bot
+    title: AI Ready
+    text: "Ships a Laravel Boost guideline, installed by `php artisan boost:install`, so Claude Code, Cursor, Codex or Copilot know the package; the `dynamic-config-development` skill is a Boost 2 addition."
 ---

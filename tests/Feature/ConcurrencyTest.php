@@ -39,7 +39,7 @@ it('keeps one row per key when processes write the same keys at once', function 
             $process->wait();
 
             expect($process->getExitCode())->toBe(0, $process->getErrorOutput().$process->getOutput())
-                ->and($process->getOutput())->toBe('ok');
+                ->and($process->getOutput())->toBe('ok', $process->getErrorOutput());
         }
     } finally {
         @unlink($start);

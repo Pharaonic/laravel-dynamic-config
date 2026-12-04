@@ -42,6 +42,10 @@ The `finally` block restores every top-level key to its value before the job and
 Restoring the configuration does not rebuild services that already read it, such as a mailer or a cache store resolved during the job. Load scopes before resolving the services that depend on them.
 :::
 
+### Events and transactions
+
+`withoutEvents()` restores its state when the callback ends, even when it throws, and pending cache invalidations and events belong to the transaction that registered them: one that rolls back drops them. Nothing carries over to the next job or request.
+
 ### Laravel Octane
 
 Octane gives every request its own copy of the config repository, and the package always uses the copy of the current request. Scopes loaded during one request don't leak into the next one, so load them in a middleware, as you would without Octane.

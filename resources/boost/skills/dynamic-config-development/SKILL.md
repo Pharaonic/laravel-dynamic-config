@@ -76,7 +76,7 @@ $scope->forget('mail.from.address');                    // no-op when not stored
 ## Caching
 
 - One cache entry per scope, keyed `pharaonic:dynamic-config:` plus a SHA-1 of connection, table and identifier. A write forgets its scope's entry at once and again when the outermost transaction commits or rolls back.
-- Inside an open transaction on the package's connection, reads skip the cache.
+- Inside an open transaction on the package's connection, reads skip the cache, because the rows may hold uncommitted changes. That includes the transaction `RefreshDatabase` wraps around each test: there reads always go to the database.
 - Rows changed with queries, seeders or a database client are not seen while the scope is cached: write through `set()` and `forget()`, or clear the cache.
 - With several servers use a shared store (Redis, Memcached), or set a `ttl` with `file` or `array`.
 
@@ -100,7 +100,7 @@ They wait for the outermost commit on the package's connection and are dropped o
 
 ## Testing
 
-- Use your normal database tests with `RefreshDatabase`: the transaction it opens around a test does not hold the events back.
+- Use your normal database tests with `RefreshDatabase`: the transaction it opens around a test does not hold the events back, but reads in it skip the cache. Test caching without a wrapping transaction (`DatabaseMigrations` or `DatabaseTruncation`).
 - Fake only the package events, `Event::fake([DynamicConfigStored::class])`, then `Event::assertDispatched(DynamicConfigStored::class)`.
 - Assert the resolved value with `config()` after `load()`, and stored values with the scope's `get()`.
 - Assert on exception classes, not messages: they are translated (`dynamic-config::exceptions.*`).

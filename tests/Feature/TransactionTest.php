@@ -248,3 +248,105 @@ it('reports a real MariaDB 1020 conflict to the caller transaction', function ()
         DB::connection('second')->table('dynamic_configs')->delete();
     }
 });
+
+/**
+ * Make the next inserts of a global key fail with these driver errors, one
+ * each. The returned object counts the inserts tried.
+ *
+ * @param  list<array{0: string, 1: int, 2: string}>  $errors
+ * @return ArrayObject<string, int>
+ */
+function failGlobalInsertsWith(array $errors): ArrayObject
+{
+    $inserts = new ArrayObject(['count' => 0]);
+
+    DB::listen(function (QueryExecuted $query) use (&$errors, $inserts) {
+        if (! str_starts_with(strtolower($query->sql), 'insert')) {
+            return;
+        }
+
+        $inserts['count']++;
+        $errorInfo = array_shift($errors);
+
+        if ($errorInfo !== null) {
+            $pdo = new PDOException("SQLSTATE[{$errorInfo[0]}]: {$errorInfo[1]} {$errorInfo[2]}");
+            $pdo->errorInfo = $errorInfo;
+
+            throw new QueryException($query->connectionName, $query->sql, $query->bindings, $pdo);
+        }
+    });
+
+    return $inserts;
+}
+
+/**
+ * MariaDB's error 1020, or a serialization failure, as this engine's driver reports it.
+ *
+ * @return array{0: string, 1: int, 2: string}
+ */
+function recordChangedError(): array
+{
+    return DB::connection()->getDriverName() === 'mysql'
+        ? ['HY000', 1020, "Record has changed since last read in table 'dynamic_configs'"]
+        : ['40001', 7, 'ERROR:  could not serialize access due to concurrent update'];
+}
+
+/**
+ * A deadlock, as this engine's driver reports it.
+ *
+ * @return array{0: string, 1: int, 2: string}
+ */
+function deadlockError(): array
+{
+    return DB::connection()->getDriverName() === 'mysql'
+        ? ['40001', 1213, 'Deadlock found when trying to get lock; try restarting transaction']
+        : ['40P01', 7, 'ERROR:  deadlock detected'];
+}
+
+it('runs a global write at most five times', function () {
+    $inserts = failGlobalInsertsWith(array_fill(0, 5, recordChangedError()));
+
+    try {
+        Config::dynamic()->set('app.foo', 'bar');
+        test()->fail('No exception was thrown.');
+    } catch (QueryException $exception) {
+        expect($exception->errorInfo[0])->toBe(recordChangedError()[0]);
+    }
+
+    expect($inserts['count'])->toBe(5)
+        ->and(DB::transactionLevel())->toBe(0)
+        ->and(DB::table('dynamic_configs')->count())->toBe(0);
+});
+
+it('stores a global write on its fifth run', function () {
+    $inserts = failGlobalInsertsWith(array_fill(0, 4, recordChangedError()));
+    $began = 0;
+    Event::listen(TransactionBeginning::class, function () use (&$began) {
+        $began++;
+    });
+
+    Config::dynamic()->set('app.foo', 'bar');
+
+    // One transaction per run: Laravel's transaction() retries nothing itself.
+    expect($inserts['count'])->toBe(5)
+        ->and($began)->toBe(5)
+        ->and(Config::dynamic()->get('app.foo'))->toBe('bar');
+});
+
+it('shares one budget between deadlocks and write conflicts', function () {
+    $inserts = failGlobalInsertsWith([deadlockError(), recordChangedError(), deadlockError(), recordChangedError(), deadlockError()]);
+
+    expect(fn () => Config::dynamic()->set('app.foo', 'bar'))->toThrow(QueryException::class);
+
+    expect($inserts['count'])->toBe(5)
+        ->and(DB::table('dynamic_configs')->count())->toBe(0);
+});
+
+it('pauses before running a global write again', function () {
+    failGlobalInsertsWith([recordChangedError()]);
+
+    $start = microtime(true);
+    Config::dynamic()->set('app.foo', 'bar');
+
+    expect(microtime(true) - $start)->toBeGreaterThanOrEqual(0.001);
+});

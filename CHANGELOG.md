@@ -7,6 +7,7 @@ All notable changes to this project are documented here.
 ### Added
 
 - Laravel Boost resources: a `resources/boost/guidelines/core.blade.php` guideline and a `dynamic-config-development` skill, installed into your coding agent by `php artisan boost:install`. The docs have an AI Ready section.
+- Supports PHP 8.6. On PHP 8.6 the tests run on Pest 5 (5.3.4 or later) with PHPUnit 13; Pint starts at 1.30.6.
 
 ### Fixed
 

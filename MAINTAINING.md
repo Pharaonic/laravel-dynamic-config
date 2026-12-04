@@ -50,6 +50,8 @@ Configuration keys (`pharaonic.dynamic-config.*`), publish tags, translation key
 
 Fixes land on the oldest affected line and are ported to every later line and `develop`.
 
+- `13.x` supports PHP 8.6. Pest 4 cannot install there, so the line allows Pest 5 from 5.3.4 with PHPUnit 13 from 13.4.5; PHP 8.3 keeps Pest 4. Pint starts at 1.30.6, the first release without PHP 8.6 deprecations.
+
 ## Documentation
 
 https://pharaonic.dev/packages/laravel/dynamic-config

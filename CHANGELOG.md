@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here.
 
+## 9.1.1 - Unreleased
+
+### Changed
+
+- Docs: in tests that use `RefreshDatabase`, reads go to the database, not the cache, because they skip the cache inside any open transaction, the test's own included. The caching and events docs say so.
+
+### Fixed
+
+- In an application's tests that use `RefreshDatabase`, `DynamicConfigStored` and `DynamicConfigForgotten` waited for the transaction it opens around each test, which never commits, so `Event::fake()` never saw them. That transaction no longer counts: the events are dispatched as if it were not there.
+
 ## 9.1.0 - 2026-12-04
 
 ### Added

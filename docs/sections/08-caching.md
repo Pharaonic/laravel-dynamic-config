@@ -19,6 +19,10 @@ A write inside a database transaction on the package's connection forgets the en
 
 While a transaction is open on that connection, `load()`, `get()`, `has()` and `all()` read the database and neither read nor fill the cache, so they see the transaction's own changes and never share uncommitted ones.
 
+:::info Tests with RefreshDatabase
+`RefreshDatabase` runs each test inside a transaction that it never commits, and reads skip the cache while any transaction is open on the package's connection, that one included. So in those tests `load()`, `get()`, `has()` and `all()` always query the database and never fill the cache. This is deliberate: inside a transaction the rows may hold changes that are not committed, and the cache must never keep or share them. To test cache behavior, use a test that is not wrapped in a transaction, such as one with `DatabaseMigrations`.
+:::
+
 :::info Another connection
 When `connection` points at a different connection than your transaction's, the package's writes are not part of your transaction: they commit at once, and the cache is forgotten right away.
 :::

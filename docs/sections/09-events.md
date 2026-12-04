@@ -39,7 +39,7 @@ DB::transaction(function () {
 
 ### Tests with RefreshDatabase
 
-`RefreshDatabase` runs each test inside a transaction that it opens without Laravel's transaction events and never commits. The package does not count it: the events of a test are dispatched as if it were not there, right after a change made outside the test's own transactions, and when the test's outermost `DB::transaction()` commits otherwise. So `Event::assertDispatched()` sees them. Reads inside that transaction still skip the cache.
+`RefreshDatabase` runs each test inside a transaction that it opens without Laravel's transaction events and never commits. The package does not count it: the events of a test are dispatched as if it were not there, right after a change made outside the test's own transactions, and when the test's outermost `DB::transaction()` commits otherwise. So `Event::assertDispatched()` sees them. Reads inside that transaction still go to the database, not the cache (see [Caching](#caching)).
 
 ```php
 use Illuminate\Foundation\Testing\RefreshDatabase;

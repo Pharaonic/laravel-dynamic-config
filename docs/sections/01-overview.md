@@ -2,6 +2,7 @@
 - Laravel Package {color=blue}
 - {release.label} {color=green}
 - {package.license} License {color=purple}
+- AI Ready {color=violet}
 :::
 
 # Laravel Dynamic Config
@@ -15,6 +16,10 @@ Config::dynamic('branch-12')->set('mail.from.address', 'branch@example.com'); //
 Config::dynamic('branch-12')->load();                                         // apply
 config('mail.from.address');                                                  // read
 ```
+
+:::success AI Ready
+Laravel Dynamic Config ships Laravel Boost resources: a guideline loaded in every session and a `dynamic-config-development` skill loaded when your agent works on dynamic config. Run `php artisan boost:install` and Claude Code, Cursor, Codex, Copilot or Gemini CLI write correct dynamic config code. See [AI Ready](#ai-ready).
+:::
 
 :::features
 ### Native Config API {icon="laravel"}
@@ -34,6 +39,9 @@ Null, booleans, integers, floats, strings and arrays come back with their origin
 
 ### Cached Scopes {icon="bolt"}
 One cache entry per scope, forgotten whenever that scope is written and again when its transaction commits or rolls back.
+
+### AI Ready {icon="bot"}
+Laravel Boost guideline and skill included, so php artisan boost:install teaches your coding agent the package.
 :::
 
 :::info Quick Tip

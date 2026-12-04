@@ -44,6 +44,8 @@ Configuration keys (`pharaonic.dynamic-config.*`), publish tags, translation key
 - Nothing is loaded at boot. The provider only merges config, loads migrations, registers the macro, and publishes.
 - The only static state is the `withoutEvents()` depth, which every scope restores in `finally`. `DynamicConfig` reaches the config repository, database, cache, events, and translator through facades, so it always uses the current application (the per-request sandbox under Octane). Pending after-commit callbacks live in the `Support\Transactions` singleton and are dropped when their transaction ends.
 
+- From `10.x` on, the package ships Laravel Boost resources: `resources/boost/guidelines/core.blade.php` and `resources/boost/skills/dynamic-config-development/SKILL.md`, checked by `tests/Unit/BoostResourcesTest.php`, which also renders the guideline through Blade. Boost compiles the guideline with Blade, so every code snippet sits inside `@verbatim`. They describe only public API, stay the same on every line from `10.x` except the guideline's note on which Boost installs the skill, and change with the API. `9.x` has none, because Boost needs Laravel 10.
+
 ## Branch notes
 
 Fixes land on the oldest affected line and are ported to every later line and `develop`.

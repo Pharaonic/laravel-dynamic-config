@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## 13.2.0 - Unreleased
 
+### Added
+
+- Laravel Boost resources: a `resources/boost/guidelines/core.blade.php` guideline and a `dynamic-config-development` skill, installed into your coding agent by `php artisan boost:install`. The docs have an AI Ready section.
+
 ### Fixed
 
 - In an application's tests that use `RefreshDatabase`, `DynamicConfigStored` and `DynamicConfigForgotten` waited for the transaction it opens around each test, which never commits, so `Event::fake()` never saw them. That transaction no longer counts: the events are dispatched as if it were not there.

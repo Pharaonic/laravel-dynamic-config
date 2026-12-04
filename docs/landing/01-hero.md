@@ -9,6 +9,8 @@ badges:
     color: purple
   - label: "{package.downloadsShort}+ downloads"
     color: blue
+  - label: AI Ready · Laravel Boost
+    color: violet
 eyebrow: "{package.name}"
 title: Config that changes
 highlight: without a deploy
@@ -27,4 +29,4 @@ labels:
   copied: Copied!
 ---
 
-{package.name} stores Laravel configuration values in your database, for the whole application or per company, branch or tenant. Load the scopes you need with `Config::dynamic()->load()`, and every `config()` call in your application sees the result.
+{package.name} stores Laravel configuration values in your database, for the whole application or per company, branch or tenant. Load the scopes you need with `Config::dynamic()->load()`, and every `config()` call in your application sees the result. It is AI ready: `php artisan boost:install` teaches your coding agent the whole package through Laravel Boost.

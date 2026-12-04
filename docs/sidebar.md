@@ -8,6 +8,7 @@
   - [Merge Rules](#merge-rules)
   - [Stored Values](#stored-values)
   - [Caching](#caching)
+  - [Events](#events)
   - [Long-Running Processes](#long-running-processes)
 - API Reference
   - [Reference](#api-reference)
@@ -16,3 +17,5 @@
   - [Troubleshooting](#troubleshooting)
 - Community
   - [Contributors](#contributors)
+- Upgrades
+  - [Upgrade Guide](#upgrade-guide)

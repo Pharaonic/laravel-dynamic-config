@@ -37,6 +37,10 @@ Queue workers keep the config repository between jobs. Restore it when each job 
 
 Only null, booleans, integers, finite floats, UTF-8 strings and arrays of them can be stored. Convert objects to arrays or strings before calling `set()`, such as `$date->toIso8601String()` for a date.
 
+### A deadlock or error 1020 inside your transaction
+
+Writers creating the same global key at once can deadlock on MySQL and MariaDB, and MariaDB 11.6+ refuses (error 1020, "Record has changed since last read") to change a row another transaction committed after your transaction's first plain read. The database then rolls your whole transaction back, so the package cannot retry inside it: run your transaction again, for example with `DB::transaction($callback, 3)`. Outside a transaction the package retries on its own.
+
 ### Changes on one server are not seen on another
 
 Every server has its own cache when the store is `file` or `array`. Use a shared store such as Redis, or set `cache.ttl` so entries expire.

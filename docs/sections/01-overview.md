@@ -33,7 +33,7 @@ A nested key or an associative array overrides its target and keeps its siblings
 Null, booleans, integers, floats, strings and arrays come back with their original types.
 
 ### Cached Scopes {icon="bolt"}
-One cache entry per scope, forgotten automatically whenever that scope is written.
+One cache entry per scope, forgotten whenever that scope is written and again when its transaction commits or rolls back.
 :::
 
 :::info Quick Tip

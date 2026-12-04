@@ -30,6 +30,10 @@ No. `load()` merges the values into Laravel's config repository once, and each s
 
 Yes. Dynamic values are applied on top of the cached config at runtime and never written into the cache file. Octane gives each request its own config, and the documentation shows how to restore the config between queue jobs.
 
+## Does it dispatch events?
+
+Yes. `DynamicConfigStored` and `DynamicConfigForgotten` are dispatched after each change commits, and never for a rolled-back change. Turn them off with the `events` option or `DynamicConfig::withoutEvents()`.
+
 ## Is {package.name} free to use?
 
 Yes. {package.name} is open source under the {package.license} license, so you can use it in personal and commercial projects.

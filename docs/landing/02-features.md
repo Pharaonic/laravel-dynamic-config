@@ -19,7 +19,7 @@ items:
     text: "`mail.from.address` overrides one value and keeps `mail.from.name`; associative arrays merge, lists are replaced."
   - icon: bolt
     title: Cached Scopes
-    text: One cache entry per scope, forgotten automatically by `set()` and `forget()`.
+    text: One cache entry per scope, forgotten by `set()` and `forget()`, again when their transaction ends.
   - icon: shield-check
     title: Typed and Safe
     text: Values keep their types as JSON, and unsupported values fail with errors that never include the value.
